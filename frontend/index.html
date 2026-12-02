@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070f">
+  <title>Portfolio</title>
+  <meta name="description" content="Developer portfolio: projects, reports, experience and skills.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/cosmos.css">
+  <script src="js/config.js"></script>
+</head>
+<body class="loading">
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- background: WebGL scene (stars, nebula, Earth horizon, satellites, rocket) + CSS fallback -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="sky-fallback" aria-hidden="true">
+    <div class="fb-stars"></div><div class="fb-stars fb-stars-2"></div><div class="fb-nebula"></div><div class="fb-earth"></div>
+    <svg class="fb-sat fb-sat-1" viewBox="0 0 60 30" width="60" height="30"><rect x="24" y="9" width="12" height="12" rx="2" fill="#d7e2f5"/><rect x="2" y="12" width="20" height="6" fill="#2a5bd7"/><rect x="38" y="12" width="20" height="6" fill="#2a5bd7"/></svg>
+    <svg class="fb-sat fb-sat-2" viewBox="0 0 60 30" width="44" height="22"><rect x="24" y="9" width="12" height="12" rx="2" fill="#d7e2f5"/><rect x="2" y="12" width="20" height="6" fill="#2a5bd7"/><rect x="38" y="12" width="20" height="6" fill="#2a5bd7"/></svg>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- launch intro -->
+  <div id="intro" role="dialog" aria-label="Loading">
+    <svg id="intro-rocket" class="intro-rocket" viewBox="0 0 40 120" width="48" height="144" aria-hidden="true">
+      <path d="M20 2 C30 22 32 48 30 82 L10 82 C8 48 10 22 20 2Z" fill="#e8eef9"/>
+      <circle cx="20" cy="40" r="5" fill="#3b86ff"/><path d="M10 64 L0 90 L10 82Z M30 64 L40 90 L30 82Z" fill="#8fcaff"/>
+      <path class="flame" d="M13 82 L20 118 L27 82Z" fill="#8fcaff"/>
+    </svg>
+    <div class="intro-inner">
+      <p class="intro-mark mono" id="intro-name">Initialising</p>
+      <div class="intro-rule"><span id="intro-fill"></span></div>
+      <div class="intro-foot mono"><span id="intro-status">Systems check</span><span id="intro-count">00</span></div>
+    </div>
+    <button type="button" class="skip-intro mono" id="skip-intro">Skip intro &rarr;</button>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" id="brand" aria-label="Back to top"></a>
+    <button class="menu-btn mono" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav mono" id="site-nav" aria-label="Main">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#reports">Reports</a>
+      <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="hero-copy">
+        <p class="eyebrow mono" id="hero-eyebrow"></p>
+        <h1 class="hero-name" id="hero-name"></h1>
+        <p class="hero-headline" id="hero-headline"></p>
+        <p class="hero-tag" id="hero-tag"></p>
+        <div class="hero-cta" id="hero-cta"></div>
+      </div>
+      <a class="scroll-ind mono" href="#about" aria-label="Scroll to About"><span>Scroll</span><i></i></a>
+    </section>
+
+    <section class="sec" id="about" aria-labelledby="about-title">
+      <header class="sec-head reveal"><span class="label mono">01 / About</span><h2 id="about-title">Mission profile</h2></header>
+      <div class="about-grid">
+        <div class="avatar-wrap reveal" id="avatar-wrap"></div>
+        <div class="about-copy reveal" id="about-copy"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="projects" aria-labelledby="projects-title">
+      <header class="sec-head reveal"><span class="label mono">02 / Projects</span><h2 id="projects-title">Worlds I have built</h2>
+        <p class="sec-sub">Each planet is a project. Drag, hover or tap a planet to open its mission file.</p></header>
+      <div class="planet-stage reveal" id="planet-stage">
+        <canvas id="planet-canvas" aria-hidden="true"></canvas>
+        <div class="planet-css" id="planet-css" hidden></div>
+        <div class="planet-nav mono"><button type="button" id="planet-prev" aria-label="Previous project">&larr;</button><span id="planet-count"></span><button type="button" id="planet-next" aria-label="Next project">&rarr;</button></div>
+        <div class="planet-tip mono" id="planet-tip" hidden></div>
+      </div>
+      <article class="panel project-detail reveal" id="project-detail" aria-live="polite"></article>
+    </section>
+
+    <section class="sec" id="reports" aria-labelledby="reports-title">
+      <header class="sec-head reveal"><span class="label mono">03 / Reports</span><h2 id="reports-title">Deep Space Network</h2>
+        <p class="sec-sub">Incoming transmissions. Select a signal to read its brief and downlink the document.</p></header>
+      <div class="dsn panel reveal" id="dsn"></div>
+    </section>
+
+    <section class="sec" id="experience" aria-labelledby="experience-title">
+      <header class="sec-head reveal"><span class="label mono">04 / Experience</span><h2 id="experience-title">Constellation of experience</h2>
+        <p class="sec-sub">Internships, work and academic milestones. Select a star to see the details.</p></header>
+      <div class="constellation reveal" id="constellation"></div>
+      <article class="panel node-detail reveal" id="node-detail" aria-live="polite"></article>
+      <div class="research reveal" id="research"></div>
+    </section>
+
+    <section class="sec" id="skills" aria-labelledby="skills-title">
+      <header class="sec-head reveal"><span class="label mono">05 / Skills</span><h2 id="skills-title">Skill sphere</h2>
+        <p class="sec-sub">Drag to rotate. Filter by category.</p></header>
+      <div class="filters mono reveal" id="skill-filters" role="group" aria-label="Skill categories"></div>
+      <div class="sphere-wrap reveal" id="sphere-wrap"><canvas id="sphere" aria-hidden="true"></canvas></div>
+      <ul class="skill-chips reveal" id="skill-chips"></ul>
+    </section>
+
+    <section class="sec" id="contact" aria-labelledby="contact-title">
+      <header class="sec-head reveal"><span class="label mono">06 / Contact</span><h2 id="contact-title">Open a channel</h2></header>
+      <div class="contact-grid">
+        <div class="contact-info reveal" id="contact-info"></div>
+        <form class="panel contact-form reveal" id="contact-form" novalidate>
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120"><div class="field-error" id="c-name-err"></div></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"><div class="field-error" id="c-email-err"></div></div>
+          <div class="field"><label for="c-subject">Subject <span class="opt">(optional)</span></label><input id="c-subject" name="subject" type="text" maxlength="200"><div class="field-error" id="c-subject-err"></div></div>
+          <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="4000"></textarea><div class="field-error" id="c-message-err"></div></div>
+          <div class="hp" aria-hidden="true"><label for="c-website">Website</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div id="contact-msg" role="status" aria-live="polite"></div>
+          <button class="btn btn-primary" type="submit" id="contact-send">Transmit message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mono"><span id="footer-text"></span><a href="#home">Back to top &uarr;</a></footer>
+  <noscript><p class="noscript">This portfolio needs JavaScript to load its content from the database.</p></noscript>
+
+  <script src="js/api.js"></script>
+  <script type="module" src="js/cosmos.js"></script>
+  <script type="module" src="js/planets.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/portfolio.js"></script>
+</body>
+</html>

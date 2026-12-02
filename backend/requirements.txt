@@ -1,0 +1,18 @@
+# CIA 1 - Personal Portfolio Website: runtime dependencies only (no ML / browser-automation packages)
+# Web framework
+fastapi>=0.110
+uvicorn>=0.29
+
+# Database / validation
+sqlalchemy>=2.0
+psycopg[binary]>=3.1        # PostgreSQL driver (Supabase). Not used with local SQLite.
+pydantic>=2.6
+email-validator>=2.0
+
+# Security (admin password hashing + login tokens)
+bcrypt>=4.0
+PyJWT>=2.8
+
+# Test tools + HTTP client (httpx also talks to Supabase Storage and powers the test client)
+pytest>=8.0
+httpx>=0.27

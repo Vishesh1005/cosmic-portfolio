@@ -1,0 +1,39 @@
+# Render Blueprint: the FastAPI backend on the free web-service plan.
+# Secrets marked sync:false are typed into the Render dashboard (never committed).
+services:
+  - type: web
+    name: portfolio-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY            # signs admin login tokens; Render generates a long random value
+        generateValue: true
+      - key: SERVE_FRONTEND        # the frontend lives on GitHub Pages
+        value: "false"
+      - key: TRUST_PROXY_HEADERS   # Render sits behind a proxy (correct client IP for rate limits)
+        value: "true"
+      - key: SEED_DEMO_CONTENT
+        value: "true"
+      - key: DATABASE_URL          # Supabase SESSION POOLER connection string (IPv4 compatible)
+        sync: false
+      - key: CORS_ORIGINS          # your GitHub Pages origin, e.g. https://yourname.github.io  (no path, no trailing slash)
+        sync: false
+      - key: SUPABASE_URL          # https://<project-ref>.supabase.co
+        sync: false
+      - key: SUPABASE_SERVICE_KEY  # Supabase secret / service_role key (server only)
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: portfolio-uploads
+      - key: ADMIN_USERNAME        # first-run admin creation (free Render has no shell). Remove ADMIN_PASSWORD afterwards.
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
