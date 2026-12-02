@@ -1,0 +1,47 @@
+
+name: Deploy frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure API address
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          API_BASE_URL="${API_BASE_URL%/}"
+          if ! echo "$API_BASE_URL" | grep -Eq '^https://[A-Za-z0-9.-]+(:[0-9]+)?$'; then
+            echo "::error::Set API_BASE_URL in repository variables"
+            exit 1
+          fi
+          printf 'window.PORTFOLIO_API_BASE = "%s";\ndocument.documentElement.classList.add("js");\n' "$API_BASE_URL" > frontend/js/config.js
+          touch frontend/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
